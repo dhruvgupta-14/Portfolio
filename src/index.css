@@ -189,7 +189,113 @@ body {
   animation: ping 1.8s cubic-bezier(0, 0, 0.2, 1) infinite;
 }
 
+/* ---------- custom cursor (see Cursor.jsx) ---------- */
+.has-custom-cursor,
+.has-custom-cursor * {
+  cursor: none !important;
+}
+
+.cursor-dot,
+.cursor-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 9999;
+  pointer-events: none;
+  border-radius: 9999px;
+  opacity: 0;
+  will-change: transform;
+  transition:
+    opacity 0.3s ease,
+    width 0.25s ease,
+    height 0.25s ease,
+    border-radius 0.25s ease,
+    background-color 0.25s ease,
+    box-shadow 0.25s ease,
+    scale 0.15s ease;
+}
+
+.cursor-dot {
+  width: 6px;
+  height: 6px;
+  background: var(--color-cyan);
+  box-shadow:
+    0 0 10px var(--color-cyan),
+    0 0 2px #fff;
+}
+.cursor-dot[data-state="hover"] {
+  width: 4px;
+  height: 4px;
+  background: #fff;
+}
+.cursor-dot[data-state="text"] {
+  width: 0;
+  height: 0;
+}
+
+.cursor-ring {
+  width: 34px;
+  height: 34px;
+  box-shadow: 0 0 22px rgb(167 139 250 / 0.22);
+}
+/* rotating gradient border */
+.cursor-ring::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.5px;
+  background: conic-gradient(from 0deg, var(--color-violet), var(--color-cyan), var(--color-pink), var(--color-violet));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  animation: spin 3s linear infinite;
+  transition: opacity 0.2s ease;
+}
+.cursor-ring[data-state="hover"] {
+  width: 58px;
+  height: 58px;
+  background: rgb(34 211 238 / 0.07);
+  box-shadow: 0 0 30px rgb(34 211 238 / 0.3);
+}
+.cursor-ring[data-state="text"] {
+  width: 3px;
+  height: 24px;
+  border-radius: 2px;
+  background: var(--color-cyan);
+  box-shadow: 0 0 12px var(--color-cyan);
+}
+.cursor-ring[data-state="text"]::before {
+  opacity: 0;
+}
+.cursor-ring[data-down="1"] {
+  scale: 0.78;
+}
+
+.cursor-ripple {
+  position: fixed;
+  z-index: 9998;
+  width: 10px;
+  height: 10px;
+  margin: -5px 0 0 -5px;
+  border-radius: 9999px;
+  border: 1.5px solid var(--color-cyan);
+  pointer-events: none;
+  animation: ripple 0.6s ease-out forwards;
+}
+
 /* ---------- keyframes ---------- */
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes ripple {
+  to {
+    transform: scale(7);
+    opacity: 0;
+  }
+}
 @keyframes shine {
   to {
     background-position: 200% center;

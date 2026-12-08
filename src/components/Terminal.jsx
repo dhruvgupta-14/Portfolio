@@ -52,8 +52,8 @@ const NEOFETCH_ART = [
 export default function Terminal({ open: isOpen, setOpen }) {
   const index = useMemo(buildIndex, []);
   const [lines, setLines] = useState(() => [
-    { k: "accent", t: `dhruv-os 27.0 (tty1) — ${new Date().toDateString()}` },
-    { k: "muted", t: "type `help` for commands, or `ask <anything>` — e.g. ask what RAG systems has he built?" },
+    { k: "accent", t: `dhruv-os 27.0 (tty1) - ${new Date().toDateString()}` },
+    { k: "muted", t: "type `help` for commands, or `ask <anything>` - e.g. ask what RAG systems has he built?" },
   ]);
   const [input, setInput] = useState("");
   const [hist, setHist] = useState([]);
@@ -63,8 +63,16 @@ export default function Terminal({ open: isOpen, setOpen }) {
   const bodyRef = useRef(null);
 
   useEffect(() => {
-    if (isOpen) setTimeout(() => inputRef.current?.focus(), 60);
-  }, [isOpen]);
+    if (!isOpen) return;
+    const t = setTimeout(() => inputRef.current?.focus(), 60);
+    // Esc closes the terminal even when focus is elsewhere on the page
+    const onKey = (e) => e.key === "Escape" && setOpen(false);
+    window.addEventListener("keydown", onKey);
+    return () => {
+      clearTimeout(t);
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [isOpen, setOpen]);
 
   useEffect(() => {
     bodyRef.current?.scrollTo({ top: bodyRef.current.scrollHeight, behavior: "smooth" });
@@ -90,7 +98,7 @@ export default function Terminal({ open: isOpen, setOpen }) {
       case "about":
         go("about");
         return out(
-          { k: "accent", t: `${profile.name} — ${profile.roles[0]}` },
+          { k: "accent", t: `${profile.name} - ${profile.roles[0]}` },
           ...profile.about,
           { k: "muted", t: `status: ${profile.status}` }
         );
@@ -113,7 +121,7 @@ export default function Terminal({ open: isOpen, setOpen }) {
         const p = projects[parseInt(arg, 10) - 1];
         if (!p) return out({ k: "err", t: `usage: project <1-${projects.length}>` });
         return out(
-          { k: "accent", t: `${p.title} — ${p.context} (${p.period})` },
+          { k: "accent", t: `${p.title} - ${p.context} (${p.period})` },
           { k: "muted", t: p.aim },
           ...p.bullets.map((b) => `  • ${b}`),
           { k: "muted", t: `  stack: ${p.stack.join(" · ")}` }
@@ -128,7 +136,7 @@ export default function Terminal({ open: isOpen, setOpen }) {
           { k: "accent", t: education.college.name },
           `  ${education.college.degree} · ${education.college.minor}`,
           `  ${education.college.period} · CGPA ${education.college.cgpa}/10`,
-          ...education.school.map((s) => `  ${s.exam} (${s.year}) — ${s.score}`)
+          ...education.school.map((s) => `  ${s.exam} (${s.year}) - ${s.score}`)
         );
       case "contact":
         go("contact");
@@ -144,7 +152,7 @@ export default function Terminal({ open: isOpen, setOpen }) {
         if (!hits.length)
           return out(
             { k: "muted", t: `embedding query… retrieved 0 chunks` },
-            { k: "err", t: "no relevant context found — try: ask rag · ask research · ask garch · ask accenture" }
+            { k: "err", t: "no relevant context found - try: ask rag · ask research · ask garch · ask accenture" }
           );
         return out(
           { k: "muted", t: `embedding query… retrieved top-${hits.length} chunks (bm25 · k1=1.2, b=0.75)` },
@@ -173,7 +181,7 @@ export default function Terminal({ open: isOpen, setOpen }) {
         return out({ k: "out", t: Object.keys(FILES).join("   ") });
       case "cat": {
         const f = FILES[arg] || FILES[arg + "/"];
-        if (!f) return out({ k: "err", t: `cat: ${arg || "<file>"}: No such file — try ls` });
+        if (!f) return out({ k: "err", t: `cat: ${arg || "<file>"}: No such file - try ls` });
         return run(f);
       }
       case "cd":
@@ -211,13 +219,13 @@ export default function Terminal({ open: isOpen, setOpen }) {
           return out(
             { k: "muted", t: "[sudo] password for recruiter: ••••••••" },
             { k: "ok", t: "✓ access granted. loading candidate: dhruv-gupta…" },
-            { k: "ok", t: "✓ LLMs · RAG · agents · econometrics — all tests passing" },
+            { k: "ok", t: "✓ LLMs · RAG · agents · econometrics - all tests passing" },
             { k: "accent", t: "→ routing you to #contact" }
           );
         }
         return out({ k: "err", t: `${PROMPT_USER.split("@")[0]} is not in the sudoers file. This incident will be reported.` });
       case "rm":
-        return out({ k: "err", t: "rm: permission denied — model weights are read-only 😉" });
+        return out({ k: "err", t: "rm: permission denied - model weights are read-only 😉" });
       case "echo":
         return out(arg);
       case "date":
@@ -331,6 +339,7 @@ export default function Terminal({ open: isOpen, setOpen }) {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 30, scale: 0.97 }}
             transition={{ duration: 0.25, ease: "easeOut" }}
+            data-testid="terminal"
             className={`fixed z-[60] flex flex-col overflow-hidden rounded-xl border border-violet/30 bg-[#07080d]/95 shadow-2xl shadow-black/60 backdrop-blur-xl ${
               max
                 ? "inset-3 sm:inset-8"
@@ -341,7 +350,7 @@ export default function Terminal({ open: isOpen, setOpen }) {
               <button onClick={() => setOpen(false)} className="h-3 w-3 rounded-full bg-pink/80 hover:bg-pink" aria-label="Close" />
               <button onClick={() => setMax(false)} className="h-3 w-3 rounded-full bg-amber/80 hover:bg-amber" aria-label="Restore" />
               <button onClick={() => setMax((m) => !m)} className="h-3 w-3 rounded-full bg-mint/80 hover:bg-mint" aria-label="Maximize" />
-              <span className="ml-3 font-mono text-xs text-dim">{PROMPT_USER}: ~/portfolio — zsh</span>
+              <span className="ml-3 font-mono text-xs text-dim">{PROMPT_USER}: ~/portfolio - zsh</span>
               <div className="ml-auto flex items-center gap-1 text-dim">
                 <button onClick={() => setMax((m) => !m)} className="rounded p-1 hover:text-ink" aria-label="Toggle size">
                   {max ? <Minimize2 className="h-3.5 w-3.5" /> : <Maximize2 className="h-3.5 w-3.5" />}

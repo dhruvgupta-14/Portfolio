@@ -1,5 +1,5 @@
-import { useEffect, useMemo, useRef, useState } from "react";
-import { motion, useInView } from "framer-motion";
+import { useEffect, useMemo, useState } from "react";
+import { motion } from "framer-motion";
 import { ArrowRight, Download, Mail, MapPin, Terminal } from "lucide-react";
 import { profile } from "../data/profile";
 import { GithubIcon, LinkedinIcon } from "./Icons";
@@ -18,7 +18,7 @@ function useTypewriter(words, { type = 60, erase = 28, hold = 1500 } = {}) {
       setDeleting(false);
       setI((n) => n + 1);
     } else {
-      // add 1–3 chars at a time, like tokens arriving from a stream
+      // add 1-3 chars at a time, like tokens arriving from a stream
       const step = deleting ? 1 : Math.min(word.length - text.length, 1 + Math.floor(Math.random() * 3));
       t = setTimeout(
         () => setText(deleting ? word.slice(0, text.length - 1) : word.slice(0, text.length + step)),
@@ -29,34 +29,6 @@ function useTypewriter(words, { type = 60, erase = 28, hold = 1500 } = {}) {
   }, [text, deleting, i, words, type, erase, hold]);
 
   return text;
-}
-
-/* ---------- count-up number ---------- */
-function Counter({ value, decimals = 0, suffix = "" }) {
-  const ref = useRef(null);
-  const inView = useInView(ref, { once: true });
-  const [n, setN] = useState(0);
-
-  useEffect(() => {
-    if (!inView) return;
-    let raf;
-    const start = performance.now();
-    const dur = 1600;
-    const tick = (now) => {
-      const p = Math.min(1, (now - start) / dur);
-      setN(value * (1 - Math.pow(1 - p, 3)));
-      if (p < 1) raf = requestAnimationFrame(tick);
-    };
-    raf = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(raf);
-  }, [inView, value]);
-
-  return (
-    <span ref={ref}>
-      {n.toLocaleString("en-US", { minimumFractionDigits: decimals, maximumFractionDigits: decimals })}
-      {suffix}
-    </span>
-  );
 }
 
 /* ---------- live "training run" card ---------- */
@@ -113,7 +85,7 @@ function TrainingCard() {
         <span className="h-2.5 w-2.5 rounded-full bg-pink/80" />
         <span className="h-2.5 w-2.5 rounded-full bg-amber/80" />
         <span className="h-2.5 w-2.5 rounded-full bg-mint/80" />
-        <span className="ml-2 text-dim">train.py — dhruv-gupta</span>
+        <span className="ml-2 text-dim">train.py - dhruv-gupta</span>
         <span className="ml-auto flex items-center gap-1.5 text-mint">
           <span className="pulse-dot h-1.5 w-1.5 rounded-full bg-mint" />
           {shown < EPOCHS ? "training" : "converged"}
@@ -196,7 +168,7 @@ export default function Hero({ onOpenTerminal }) {
   const role = useTypewriter(profile.roles);
 
   return (
-    <section id="top" className="relative flex min-h-screen flex-col justify-center pt-28 pb-10">
+    <section id="top" className="relative flex min-h-screen flex-col justify-center pt-28 pb-16">
       <div className="mx-auto grid w-full max-w-6xl items-center gap-12 px-5 lg:grid-cols-[1.15fr_0.85fr]">
         <div className="min-w-0">
           <motion.div
@@ -280,24 +252,6 @@ export default function Hero({ onOpenTerminal }) {
         </motion.div>
       </div>
 
-      <div className="mt-16 w-full">
-        <div className="mx-auto grid max-w-6xl grid-cols-2 gap-3 px-5 md:grid-cols-4">
-          {profile.stats.map((s, i) => (
-            <motion.div
-              key={s.label}
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.9 + i * 0.1 }}
-              className="panel glow-card px-4 py-4"
-            >
-              <p className="font-mono text-2xl font-bold text-ink sm:text-3xl">
-                <Counter value={s.value} decimals={s.decimals} suffix={s.suffix} />
-              </p>
-              <p className="mt-1 text-xs text-muted">{s.label}</p>
-            </motion.div>
-          ))}
-        </div>
-      </div>
     </section>
   );
 }

@@ -1,4 +1,4 @@
-// Tiny BM25 retriever over the portfolio content — powers `ask` in the terminal.
+// Tiny BM25 retriever over the portfolio content - powers `ask` in the terminal.
 import { achievements, education, experience, profile, projects, skillClusters } from "../data/profile.js";
 
 const STOP = new Set(

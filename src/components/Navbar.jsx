@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Download, Menu, Terminal, X } from "lucide-react";
 import { profile } from "../data/profile";
@@ -9,6 +9,16 @@ export default function Navbar({ onOpenTerminal }) {
   const [active, setActive] = useState("");
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  // Mobile menu: scroll only after the menu has finished closing. Starting a smooth
+  // hash-scroll while the menu animates out got cancelled on slower devices.
+  const pendingScroll = useRef(null);
+  const scrollToPending = () => {
+    const id = pendingScroll.current;
+    pendingScroll.current = null;
+    if (!id) return;
+    document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+    history.replaceState(null, "", `#${id}`);
+  };
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -96,7 +106,7 @@ export default function Navbar({ onOpenTerminal }) {
         </button>
       </nav>
 
-      <AnimatePresence>
+      <AnimatePresence onExitComplete={scrollToPending}>
         {open && (
           <motion.div
             initial={{ opacity: 0, height: 0 }}
@@ -109,7 +119,11 @@ export default function Navbar({ onOpenTerminal }) {
                 <li key={id}>
                   <a
                     href={`#${id}`}
-                    onClick={() => setOpen(false)}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      pendingScroll.current = id;
+                      setOpen(false);
+                    }}
                     className="block rounded-md px-2 py-2 text-muted hover:bg-panel hover:text-ink"
                   >
                     <span className="text-violet">0{i + 1}.</span> {id}

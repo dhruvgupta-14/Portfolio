@@ -1,6 +1,6 @@
 // ─────────────────────────────────────────────────────────────
 //  All portfolio content lives here. Edit this file to update
-//  the site — no component changes needed.
+//  the site - no component changes needed.
 // ─────────────────────────────────────────────────────────────
 
 export const profile = {
@@ -22,10 +22,10 @@ export const profile = {
   linkedin: "https://www.linkedin.com/in/dhruvgupta1404/",
   resume: "/Dhruv_Gupta_Resume.pdf",
   intro:
-    "I build LLM systems and work with data — from Indic LLM benchmarks and multi-agent RAG apps to econometric models of inflation.",
+    "I build LLM systems and work with data - from Indic LLM benchmarks and multi-agent RAG apps to econometric models of inflation.",
   about: [
     "I build LLM systems and work with data. I'm a B.S. (Hons.) Economics student at IIT Kharagpur (class of 2027) with a micro-specialization in Artificial Intelligence and Applications, and an incoming AI & Data hire at Accenture.",
-    "In summer 2026 I was a research intern under Prof. Ritesh Sarkhel, building the data and labelling pipelines for an Indic LLM benchmark. Outside research I build agentic and RAG systems — like a multi-agent agricultural assistant on Google ADK, Pinecone and FastAPI — and I work across the MERN stack and TypeScript.",
+    "In summer 2026 I was a research intern under Prof. Ritesh Sarkhel, building the data and labelling pipelines for an Indic LLM benchmark. Outside research I build agentic and RAG systems like a multi-agent agricultural assistant on Google ADK, Pinecone and FastAPI and I work across the MERN stack and TypeScript.",
     "My economics training adds time series, ARCH/GARCH and causal inference, which shapes how I evaluate models: ablations, leakage-safe splits and honest baselines.",
   ],
   focus: [
@@ -37,7 +37,7 @@ export const profile = {
     {
       icon: "bot",
       title: "RAG & multi-agent systems",
-      text: "Google ADK, A2A, LangGraph, Pinecone and pgvector — with verified citations.",
+      text: "Google ADK, A2A, LangGraph, Pinecone and pgvector - with verified citations.",
     },
     {
       icon: "network",
@@ -50,12 +50,6 @@ export const profile = {
       text: "Time series, ARCH/GARCH, HMM regimes and portfolio optimisation.",
     },
   ],
-  stats: [
-    { value: 78882, decimals: 0, suffix: "", label: "benchmark rows standardized" },
-    { value: 5.08, decimals: 2, suffix: "M", label: "transactions in AML graph" },
-    { value: 500, decimals: 0, suffix: "+", label: "DSA problems solved" },
-    { value: 8.31, decimals: 2, suffix: "", label: "CGPA · IIT Kharagpur" },
-  ],
 };
 
 export const experience = [
@@ -63,7 +57,7 @@ export const experience = [
     role: "Research Intern",
     org: "Dept. of Computer Science & Engineering, IIT Kharagpur",
     mentor: "Under Prof. Ritesh Sarkhel",
-    period: "Jun 2026 — Jul 2026",
+    period: "Jun 2026 - Jul 2026",
     place: "Kharagpur · On-site",
     summary:
       "Standardized and difficulty-stratified an Indic LLM benchmark corpus with reproducible labelling pipelines and per-category quality documentation.",
@@ -82,7 +76,7 @@ export const experience = [
   {
     role: "Secretary Web",
     org: "Technology Students' Gymkhana, IIT Kharagpur",
-    period: "Oct 2024 — Apr 2025",
+    period: "Oct 2024 - Apr 2025",
     place: "Kharagpur",
     summary:
       "Owned the frontend and UX of the Technology Students' Gymkhana website, which serves 8,000+ students at IIT Kharagpur.",
@@ -96,7 +90,7 @@ export const experience = [
   {
     role: "Senior Executive Member",
     org: "Gopali Youth Welfare Society",
-    period: "May 2024 — May 2025",
+    period: "May 2024 - May 2025",
     place: "IIT Kharagpur",
     summary:
       "Worked on education and welfare initiatives while building the technology behind the society's member management.",
@@ -116,7 +110,7 @@ export const projects = [
     slug: "research-paper-assistant",
     title: "Research Paper Assistant",
     context: "All Things Agentic Hackathon · Google",
-    period: "Aug — Sep 2026",
+    period: "Aug - Sep 2026",
     category: "llm",
     aim: "A RAG assistant that answers questions from uploaded papers and verifies every citation against the retrieved evidence.",
     metrics: [
@@ -136,7 +130,7 @@ export const projects = [
     slug: "graph-aml-detection",
     title: "Graph-Based Anti-Money Laundering Detection",
     context: "Reverie Hacks 2026",
-    period: "Jul — Aug 2026",
+    period: "Jul - Aug 2026",
     category: "ml",
     aim: "Quantify whether graph-derived features improve AML detection over a tabular baseline, using controlled ablation and leakage-safe evaluation.",
     metrics: [
@@ -147,7 +141,7 @@ export const projects = [
     bullets: [
       "Graph-based detection pipeline over 5.08M transactions and 515K accounts, achieving 0.5054 AUPRC with LightGBM.",
       "87 features across transaction, account-history and lagged graph-structural signals, using D-1 snapshots to prevent leakage.",
-      "3-arm ablation isolating a +0.0833 AUPRC (+20%) graph lift — cutting alerts by 24% (50,256 → 38,312/day) at 90% recall.",
+      "3-arm ablation isolating a +0.0833 AUPRC (+20%) graph lift - cutting alerts by 24% (50,256 → 38,312/day) at 90% recall.",
     ],
     stack: ["LightGBM", "Graph Features", "Pandas", "NumPy", "Python"],
     links: {},
@@ -156,7 +150,7 @@ export const projects = [
     slug: "agri-multi-agent",
     title: "Multi-Agent Agricultural Assistant",
     context: "Self Project",
-    period: "Dec 2025 — Jan 2026",
+    period: "Dec 2025 - Jan 2026",
     category: "llm",
     aim: "A multi-agent assistant answering Indian farmers' market, weather and government-scheme queries from text, voice, image and PDF input.",
     metrics: [
@@ -176,7 +170,7 @@ export const projects = [
     slug: "regime-portfolio",
     title: "Dynamic Regime-Switching Portfolio Optimizer",
     context: "Self Project",
-    period: "Mar — Apr 2026",
+    period: "Mar - Apr 2026",
     category: "quant",
     aim: "Does conditioning Markowitz optimization on the market regime give a better-calibrated allocation than full-history estimates?",
     metrics: [
@@ -186,7 +180,7 @@ export const projects = [
     ],
     bullets: [
       "Two-state HMM (hmmlearn) labels Calm/Crash regimes, feeding an SLSQP Markowitz optimizer (SciPy) exposed through Streamlit.",
-      "Feature pipeline over 10 years of daily prices — 2,472 trading days across 6 NSE large-caps — deriving log returns and rolling volatility.",
+      "Feature pipeline over 10 years of daily prices - 2,472 trading days across 6 NSE large-caps - deriving log returns and rolling volatility.",
       "Max-Sharpe allocation of 0.54 with 16.86% return and 18.21% volatility across 2,252 regime-matching days at a 7% risk-free rate.",
     ],
     stack: ["hmmlearn", "SciPy", "Streamlit", "Pandas", "NumPy"],
@@ -196,9 +190,9 @@ export const projects = [
     slug: "inflation-garch",
     title: "Inflation Targeting & CPI Volatility",
     context: "Econometrics Coursework · Prof. Krittika Banerjee",
-    period: "Sep — Nov 2025",
+    period: "Sep - Nov 2025",
     category: "quant",
-    aim: "Did India's 2016 inflation-targeting regime cause a structural break in CPI volatility — separate from crisis-driven variance shifts?",
+    aim: "Did India's 2016 inflation-targeting regime cause a structural break in CPI volatility - separate from crisis-driven variance shifts?",
     metrics: [
       { v: "351", l: "monthly CPI obs." },
       { v: "+144%", l: "GFC variance" },
@@ -206,7 +200,7 @@ export const projects = [
     ],
     bullets: [
       "Hand-built AR(1)-ARCH/GARCH maximum-likelihood estimator in NumPy/SciPy, supporting variance-equation regressors unsupported by statsmodels and arch.",
-      "Modelled 351 monthly CPI observations (1996–2025) across 4 specifications, isolating policy effects from GFC and COVID-19 shocks.",
+      "Modelled 351 monthly CPI observations (1996-2025) across 4 specifications, isolating policy effects from GFC and COVID-19 shocks.",
       "Quantified structural breaks in baseline inflation variance: +144% for the 2008 crisis (p < 0.001) and −48% for COVID-19 (p = 0.007).",
     ],
     stack: ["NumPy", "SciPy", "MLE", "ARCH/GARCH", "Time Series"],
@@ -265,7 +259,7 @@ export const education = {
     name: "Indian Institute of Technology Kharagpur",
     degree: "B.S. (Hons.) in Economics",
     minor: "Micro Specialization in Artificial Intelligence and Applications",
-    period: "Aug 2023 — Apr 2027",
+    period: "Aug 2023 - Apr 2027",
     cgpa: 8.31,
     activities: ["Secretary Web, TSG", "Senior Executive Member, Gopali Youth Welfare Society"],
   },
@@ -295,7 +289,7 @@ export const education = {
 
 export const achievements = [
   {
-    title: "Incoming at Accenture — AI & Data",
+    title: "Incoming at Accenture - AI & Data",
     text: "Joining Accenture's AI & Data practice after graduating from IIT Kharagpur.",
   },
   {

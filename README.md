@@ -18,6 +18,21 @@ To add GitHub / demo links to a project, fill its `links: { github: "...", demo:
 
 Resume: replace `public/Dhruv_Gupta_Resume.pdf` (keep the name or update `profile.resume`).
 
+## Contact form
+
+No backend or API key needed. The visitor writes a message, the site drafts the email, and they send it
+from their own inbox with one click: **Gmail**, **Outlook**, their **mail app** (listed first on phones),
+or **Copy**. Link builders live in `src/lib/contact.js`.
+
+## Tests
+
+```bash
+npm test          # unit + desktop + mobile browser tests (uses your installed Google Chrome)
+```
+
+Covers the terminal commands, `ask` retrieval, project/skill filters, contact draft links,
+mobile layout overflow and a clean browser console.
+
 ## What's inside
 
 | Piece | File |
@@ -29,7 +44,7 @@ Resume: replace `public/Dhruv_Gupta_Resume.pdf` (keep the name or update `profil
 | Experience as training checkpoints | `components/Experience.jsx` |
 | Filterable project cards with metrics | `components/Projects.jsx` |
 | Skills as a 2-D embedding projection | `components/Skills.jsx` |
-| Chat-style contact (opens mail client) | `components/Contact.jsx` |
+| Chat-style contact (drafts email for Gmail / Outlook / mail app) | `components/Contact.jsx` |
 | Terminal (press <kbd>`</kbd>) with `ask` mini-RAG | `components/Terminal.jsx`, `lib/rag.js` |
 
 Terminal commands: `help`, `whoami`, `ask <question>`, `projects`, `project <n>`, `skills`, `experience`,

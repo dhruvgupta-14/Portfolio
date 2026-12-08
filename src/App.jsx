@@ -3,6 +3,7 @@ import { AnimatePresence } from "framer-motion";
 import BootScreen from "./components/BootScreen";
 import NeuralBackground from "./components/NeuralBackground";
 import CursorGlow from "./components/CursorGlow";
+import Cursor from "./components/Cursor";
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
 import About from "./components/About";
@@ -25,10 +26,11 @@ export default function App() {
     document.body.style.overflow = booted ? "" : "hidden";
   }, [booted]);
 
-  // ` toggles the terminal (ignored while typing in other inputs)
+  // ` toggles the terminal (ignored during boot and while typing in other inputs)
   useEffect(() => {
+    if (!booted) return;
     const onKey = (e) => {
-      if (e.key !== "`") return;
+      if (e.key !== "`" || e.ctrlKey || e.metaKey || e.altKey) return;
       const t = e.target;
       const typing = t instanceof HTMLElement && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.isContentEditable);
       if (typing && !t.hasAttribute("data-terminal-input")) return;
@@ -37,19 +39,29 @@ export default function App() {
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, []);
+  }, [booted]);
 
-  // spotlight: feed pointer position to every .glow-card as --mx / --my
+  // spotlight: feed pointer position to the hovered .glow-card(s) as --mx / --my.
+  // Only cards under the pointer show the spotlight, so only those are measured
+  // (measuring every card on every move forced a layout per card).
   useEffect(() => {
+    let raf = 0;
     const onMove = (e) => {
-      for (const el of document.querySelectorAll(".glow-card")) {
-        const r = el.getBoundingClientRect();
-        el.style.setProperty("--mx", `${e.clientX - r.left}px`);
-        el.style.setProperty("--my", `${e.clientY - r.top}px`);
-      }
+      const target = e.target instanceof Element ? e.target : null;
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => {
+        for (let el = target?.closest(".glow-card"); el; el = el.parentElement?.closest(".glow-card")) {
+          const r = el.getBoundingClientRect();
+          el.style.setProperty("--mx", `${e.clientX - r.left}px`);
+          el.style.setProperty("--my", `${e.clientY - r.top}px`);
+        }
+      });
     };
     window.addEventListener("pointermove", onMove, { passive: true });
-    return () => window.removeEventListener("pointermove", onMove);
+    return () => {
+      window.removeEventListener("pointermove", onMove);
+      cancelAnimationFrame(raf);
+    };
   }, []);
 
   return (
@@ -64,6 +76,7 @@ export default function App() {
         <div className="absolute -right-40 -bottom-40 h-[520px] w-[520px] rounded-full bg-cyan/10 blur-[120px]" />
       </div>
       <CursorGlow />
+      <Cursor />
 
       {booted && (
         <div className="relative z-10">

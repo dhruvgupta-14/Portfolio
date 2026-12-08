@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 
 const LINES = [
-  { t: "[init ] dhruv-os 27.0 — booting inference runtime", s: "" },
+  { t: "[init ] dhruv-os 27.0 - booting inference runtime", s: "" },
   { t: "[tok  ] loading tokenizer (vocab=50,257)", s: "ok" },
   { t: "[load ] loading weights: dhruv-gupta.iitkgp.safetensors", s: "ok" },
   { t: "[gpu  ] allocating KV cache on cuda:0", s: "ok" },
