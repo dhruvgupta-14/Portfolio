@@ -14,7 +14,6 @@ export const profile = {
     "Econometrics × ML",
     "Full-Stack Developer",
   ],
-  status: "Incoming @ Accenture · AI & Data",
   location: "Kharagpur, India",
   email: "dhruvpahariya692@gmail.com",
   github: "https://github.com/dhruvgupta-14",
@@ -24,7 +23,7 @@ export const profile = {
   intro:
     "I build LLM systems and work with data - from Indic LLM benchmarks and multi-agent RAG apps to econometric models of inflation.",
   about: [
-    "I build LLM systems and work with data. I'm a B.S. (Hons.) Economics student at IIT Kharagpur (class of 2027) with a micro-specialization in Artificial Intelligence and Applications, and an incoming AI & Data hire at Accenture.",
+    "I build LLM systems and work with data. I'm a B.S. (Hons.) Economics student at IIT Kharagpur (class of 2027) with a micro-specialization in Artificial Intelligence and Applications.",
     "In summer 2026 I was a research intern under Prof. Ritesh Sarkhel, building the data and labelling pipelines for an Indic LLM benchmark. Outside research I build agentic and RAG systems like a multi-agent agricultural assistant on Google ADK, Pinecone and FastAPI and I work across the MERN stack and TypeScript.",
     "My economics training adds time series, ARCH/GARCH and causal inference, which shapes how I evaluate models: ablations, leakage-safe splits and honest baselines.",
   ],
@@ -288,10 +287,6 @@ export const education = {
 };
 
 export const achievements = [
-  {
-    title: "Incoming at Accenture - AI & Data",
-    text: "Joining Accenture's AI & Data practice after graduating from IIT Kharagpur.",
-  },
   {
     title: "Competitive department change",
     text: "Ranked among the top first-year students in the entire batch, earning a competitive department change.",

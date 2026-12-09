@@ -99,8 +99,7 @@ export default function Terminal({ open: isOpen, setOpen }) {
         go("about");
         return out(
           { k: "accent", t: `${profile.name} - ${profile.roles[0]}` },
-          ...profile.about,
-          { k: "muted", t: `status: ${profile.status}` }
+          ...profile.about
         );
       case "experience":
         go("experience");
@@ -152,7 +151,7 @@ export default function Terminal({ open: isOpen, setOpen }) {
         if (!hits.length)
           return out(
             { k: "muted", t: `embedding query… retrieved 0 chunks` },
-            { k: "err", t: "no relevant context found - try: ask rag · ask research · ask garch · ask accenture" }
+            { k: "err", t: "no relevant context found - try: ask rag · ask research · ask garch · ask hackathon" }
           );
         return out(
           { k: "muted", t: `embedding query… retrieved top-${hits.length} chunks (bm25 · k1=1.2, b=0.75)` },
@@ -170,7 +169,7 @@ export default function Terminal({ open: isOpen, setOpen }) {
               "──────────────",
               `os      dhruv-os 27.0 (iitkgp)`,
               `role    AI Engineer · LLMs · RAG · Agents`,
-              `next    ${profile.status.replace("Incoming @ ", "")}`,
+              `uni     IIT Kharagpur '27`,
               `cgpa    ${education.college.cgpa}/10`,
               `langs   python · c++ · typescript · sql`,
             ][i];

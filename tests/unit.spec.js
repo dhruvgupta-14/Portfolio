@@ -70,7 +70,7 @@ test.describe("terminal `ask` retrieval", () => {
     ["cgpa", "education.md"],
     ["where did he study", "education.md"],
     ["how to contact", "contact.txt"],
-    ["accenture", "achievements.log"],
+    ["awards", "achievements.log"],
     ["llm research", "experience/research-intern"],
   ]) {
     test(`"${q}" → ${id}`, () => expect(top(q)[0]).toBe(id));

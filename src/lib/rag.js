@@ -50,7 +50,7 @@ export function buildIndex() {
     },
     {
       id: "achievements.log",
-      title: "achievements awards accenture job offer placement",
+      title: "achievements awards achievement rank dsa leetcode",
       text: achievements.map((a) => `${a.title}. ${a.text}`).join(" "),
     },
     {

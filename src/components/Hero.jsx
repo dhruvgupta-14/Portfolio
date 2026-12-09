@@ -145,8 +145,6 @@ function TrainingCard() {
           {"\n  "}
           <span className="text-violet">"finetune"</span>: <span className="text-mint">"AI & Applications"</span>,
           {"\n  "}
-          <span className="text-violet">"next"</span>: <span className="text-mint">"Accenture · AI & Data"</span>,
-          {"\n  "}
           <span className="text-violet">"skills"</span>: [<span className="text-amber">"LLMs"</span>,{" "}
           <span className="text-amber">"RAG"</span>, <span className="text-amber">"Agents"</span>,{" "}
           <span className="text-amber">"Econometrics"</span>]{"\n"}
@@ -171,15 +169,7 @@ export default function Hero({ onOpenTerminal }) {
     <section id="top" className="relative flex min-h-screen flex-col justify-center pt-28 pb-16">
       <div className="mx-auto grid w-full max-w-6xl items-center gap-12 px-5 lg:grid-cols-[1.15fr_0.85fr]">
         <div className="min-w-0">
-          <motion.div
-            {...fade(0.1)}
-            className="inline-flex items-center gap-2 rounded-full border border-mint/30 bg-mint/5 px-3 py-1 font-mono text-xs text-mint"
-          >
-            <span className="pulse-dot h-1.5 w-1.5 rounded-full bg-mint" />
-            {profile.status}
-          </motion.div>
-
-          <motion.p {...fade(0.2)} className="mt-6 font-mono text-sm text-cyan">
+          <motion.p {...fade(0.15)} className="font-mono text-sm text-cyan">
             <span className="text-violet">&gt;&gt;&gt;</span> import dhruv; dhruv.whoami()
           </motion.p>
 
